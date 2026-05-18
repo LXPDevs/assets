@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhanshree Chinchawale — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stripe-purple: #533afd;
+      --purple-hover: #4434d4;
+      --deep-navy: #061b31;
+      --body-text: #64748d;
+      --label-text: #273951;
+      --border: #e5edf5;
+      --border-purple: #b9b9f9;
+      --bg-white: #ffffff;
+      --bg-dark: #1c1e54;
+      --ruby: #ea2261;
+      --magenta: #f96bee;
+      --success: #15be53;
+      --shadow-blue: rgba(50,50,93,0.25);
+      --shadow-black: rgba(0,0,0,0.1);
+      --card-bg: #ffffff;
+      --nav-bg: rgba(255,255,255,0.92);
+    }
+
+    [data-theme="dark"] {
+      --deep-navy: #e8ecf1;
+      --body-text: #94a3b8;
+      --label-text: #b0c4de;
+      --border: #2a3244;
+      --border-purple: #4a3fd4;
+      --bg-white: #0f1117;
+      --card-bg: #1a1d27;
+      --nav-bg: rgba(15,17,23,0.92);
+      --shadow-blue: rgba(83,58,253,0.35);
+      --shadow-black: rgba(0,0,0,0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--deep-navy);
+      background: var(--bg-white);
+      line-height: 1.40;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--deep-navy);
+      letter-spacing: -0.2px;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--deep-navy);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--stripe-purple); }
+    .nav-cta {
+      background: var(--stripe-purple);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--purple-hover); }
+
+    /* Theme toggle button */
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 10px;
+      cursor: pointer;
+      color: var(--deep-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .theme-toggle:hover {
+      border-color: var(--border-purple);
+      background: rgba(83,58,253,0.05);
+    }
+    .theme-toggle svg {
+      transition: transform 0.3s;
+    }
+    .theme-toggle:hover svg {
+      transform: rotate(15deg);
+    }
+    /* Sun/moon icon states */
+    .theme-toggle .moon {
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .theme-toggle .sun-core,
+    .theme-toggle .sun-ray {
+      opacity: 1;
+      transition: opacity 0.3s;
+    }
+    [data-theme="dark"] .theme-toggle .moon {
+      opacity: 1;
+    }
+    [data-theme="dark"] .theme-toggle .sun-core,
+    [data-theme="dark"] .theme-toggle .sun-ray {
+      opacity: 0;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 300;
+      line-height: 1.03;
+      letter-spacing: -1.4px;
+      color: var(--deep-navy);
+      margin-bottom: 24px;
+    }
+    .hero p {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--body-text);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.50;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--stripe-purple);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 400;
+      text-decoration: none;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--purple-hover); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--stripe-purple);
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 400;
+      text-decoration: none;
+      border: 1px solid var(--border-purple);
+      transition: background 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(83,58,253,0.05); }
+
+    /* Section headings */
+    .section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+    .section-title {
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1.10;
+      letter-spacing: -0.64px;
+      color: var(--deep-navy);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--body-text);
+      margin-bottom: 48px;
+      max-width: 600px;
+    }
+
+    /* Projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px;
+      transition: box-shadow 0.3s, transform 0.2s, background 0.3s, border-color 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .project-card:hover {
+      box-shadow: var(--shadow-blue) 0px 30px 45px -30px, var(--shadow-black) 0px 18px 36px -18px;
+      transform: translateY(-2px);
+    }
+    .project-card .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--stripe-purple);
+      background: rgba(83,58,253,0.08);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .project-card h3 {
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 1.10;
+      letter-spacing: -0.22px;
+      color: var(--deep-navy);
+      margin-bottom: 8px;
+    }
+    .project-card p {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--body-text);
+      line-height: 1.45;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .skill-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px 20px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--deep-navy);
+      text-align: center;
+      transition: border-color 0.2s, background 0.3s;
+    }
+    .skill-item:hover { border-color: var(--border-purple); }
+
+    /* Dark CTA section */
+    .cta-dark {
+      background: var(--bg-dark);
+      padding: 100px 24px;
+      text-align: center;
+    }
+    .cta-dark h2 {
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1.10;
+      letter-spacing: -0.64px;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .cta-dark p {
+      font-size: 18px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.7);
+      max-width: 480px;
+      margin: 0 auto 32px;
+    }
+    .cta-dark .btn-primary {
+      background: #fff;
+      color: var(--bg-dark);
+    }
+    .cta-dark .btn-primary:hover {
+      background: rgba(255,255,255,0.9);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+      background: var(--bg-white);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    footer p {
+      font-size: 13px;
+      color: var(--body-text);
+    }
+    footer a {
+      color: var(--stripe-purple);
+      text-decoration: none;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    /* Scroll-triggered animation classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Stagger delays */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+    .delay-6 { transition-delay: 0.6s; }
+
+    /* Hero entrance animations */
+    .hero h1 {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+    }
+    .hero p {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+    }
+    .hero-btns {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+    }
+
+    /* Nav entrance */
+    nav {
+      animation: fadeIn 0.5s ease 0s both;
+    }
+
+    /* Enhanced card hover */
+    .project-card {
+      transition: box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+    }
+    .project-card:hover {
+      box-shadow: var(--shadow-blue) 0px 30px 45px -30px, var(--shadow-black) 0px 18px 36px -18px;
+      transform: translateY(-4px);
+      border-color: var(--border-purple);
+    }
+    .project-card:hover .tag {
+      background: rgba(83,58,253,0.15);
+      transform: scale(1.05);
+    }
+    .project-card .tag {
+      transition: background 0.3s, transform 0.3s;
+    }
+    .project-card h3 {
+      transition: color 0.3s;
+    }
+    .project-card:hover h3 {
+      color: var(--stripe-purple);
+    }
+
+    /* Skill item hover */
+    .skill-item {
+      transition: border-color 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+    }
+    .skill-item:hover {
+      border-color: var(--border-purple);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-blue) 0px 10px 20px -15px, var(--shadow-black) 0px 6px 12px -10px;
+    }
+
+    /* Button hover enhancements */
+    .btn-primary, .btn-ghost, .nav-cta {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary:hover, .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-blue) 0px 8px 20px -8px;
+    }
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-blue) 0px 6px 16px -8px;
+    }
+
+    /* Nav link underline animation */
+    .nav-links a {
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--stripe-purple);
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* CTA dark section animation */
+    .cta-dark h2, .cta-dark p, .cta-dark .btn-primary {
+      opacity: 0;
+    }
+    .cta-dark.visible h2 {
+      animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+    }
+    .cta-dark.visible p {
+      animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+    }
+    .cta-dark.visible .btn-primary {
+      animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+    }
+
+    /* Footer fade in */
+    footer {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    footer.visible {
+      opacity: 1;
+    }
+
+    /* Section title underline decoration */
+    .section-title {
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--stripe-purple);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .section-title.visible::after {
+      transform: scaleX(1);
+    }
+    @media (max-width: 1024px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 36px; letter-spacing: -0.8px; }
+      .hero { padding: 80px 20px 60px; }
+      .section { padding: 60px 20px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">Dhanshree Chinchawale</a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" class="sun-core"></circle>
+            <line x1="12" y1="1" x2="12" y2="3" class="sun-ray"></line>
+            <line x1="12" y1="21" x2="12" y2="23" class="sun-ray"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" class="sun-ray"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" class="sun-ray"></line>
+            <line x1="1" y1="12" x2="3" y2="12" class="sun-ray"></line>
+            <line x1="21" y1="12" x2="23" y2="12" class="sun-ray"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" class="sun-ray"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" class="sun-ray"></line>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" class="moon"></path>
+          </svg>
+        </button>
+        <a href="https://github.com/chinchawaledhanshree-lab" class="nav-cta" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Building beautiful,<br>interactive web experiences</h1>
+    <p>Full-stack developer crafting visually stunning smart home showcases, animated dashboards, and immersive product experiences with modern web technologies.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="https://github.com/chinchawaledhanshree-lab" class="btn-ghost" target="_blank">GitHub</a>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <h2 class="section-title reveal">Selected Projects</h2>
+    <p class="section-sub reveal delay-1">A collection of interactive web applications, smart home showcases, and animated product experiences.</p>
+    <div class="projects-grid">
+      <a href="https://github.com/chinchawaledhanshree-lab/smarthome" class="project-card reveal-scale delay-1" target="_blank">
+        <span class="tag">Smart Home</span>
+        <h3>SmartHome</h3>
+        <p>Interactive smart home showcase with anime characters, voice assistant features, and particle effects.</p>
+      </a>
+      <a href="https://github.com/chinchawaledhanshree-lab/SmartNest" class="project-card reveal-scale delay-2" target="_blank">
+        <span class="tag">IoT Dashboard</span>
+        <h3>SmartNest</h3>
+        <p>Connected home dashboard with real-time device control and animated status indicators.</p>
+      </a>
+      <a href="https://github.com/chinchawaledhanshree-lab/smartnest-store" class="project-card reveal-scale delay-3" target="_blank">
+        <span class="tag">E-Commerce</span>
+        <h3>SmartNest Store</h3>
+        <p>Product catalog with immersive animations, cart flow, and checkout experience.</p>
+      </a>
+      <a href="https://github.com/chinchawaledhanshree-lab/remind-me-expense-tracker" class="project-card reveal-scale delay-4" target="_blank">
+        <span class="tag">Finance App</span>
+        <h3>Remind Me</h3>
+        <p>Expense tracker with reminders, data visualization, and budget management.</p>
+      </a>
+      <a href="https://github.com/chinchawaledhanshree-lab/Paperie-" class="project-card reveal-scale delay-5" target="_blank">
+        <span class="tag">Productivity</span>
+        <h3>Paperie</h3>
+        <p>Minimalist note-taking and document workspace with clean typography.</p>
+      </a>
+      <a href="https://github.com/chinchawaledhanshree-lab/Velvet-deploy-" class="project-card reveal-scale delay-6" target="_blank">
+        <span class="tag">Deployment</span>
+        <h3>Velvet Deploy</h3>
+        <p>Deployment automation platform with CI/CD pipeline visualization.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <h2 class="section-title reveal">Tech Stack</h2>
+    <p class="section-sub reveal delay-1">Technologies and tools I use to build modern web experiences.</p>
+    <div class="skills-grid">
+      <div class="skill-item reveal delay-1">React</div>
+      <div class="skill-item reveal delay-2">Next.js</div>
+      <div class="skill-item reveal delay-3">TypeScript</div>
+      <div class="skill-item reveal delay-4">Tailwind CSS</div>
+      <div class="skill-item reveal delay-1">Node.js</div>
+      <div class="skill-item reveal delay-2">Three.js</div>
+      <div class="skill-item reveal delay-3">Canvas API</div>
+      <div class="skill-item reveal delay-4">Web Speech API</div>
+      <div class="skill-item reveal delay-1">GitHub Actions</div>
+      <div class="skill-item reveal delay-2">Vercel</div>
+      <div class="skill-item reveal delay-3">Cloudflare</div>
+      <div class="skill-item reveal delay-4">Figma</div>
+    </div>
+  </section>
+
+  <section class="cta-dark" id="contact">
+    <h2>Let's build something together</h2>
+    <p>Open to collaborations, freelance projects, and full-time opportunities.</p>
+    <a href="mailto:dhanshree@example.com" class="btn-primary">Get in Touch</a>
+  </section>
+
+  <footer>
+    <p>Built with care by Dhanshree Chinchawale · <a href="https://github.com/chinchawaledhanshree-lab" target="_blank">GitHub</a></p>
+  </footer>
+
+  <script>
+    // Intersection Observer for scroll-triggered animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -60px 0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    // Observe all reveal elements
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .section-title, .cta-dark, footer').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Nav background on scroll
+    const nav = document.querySelector('nav');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll > 50) {
+        nav.style.boxShadow = 'rgba(50,50,93,0.08) 0px 4px 12px -4px';
+      } else {
+        nav.style.boxShadow = 'none';
+      }
+      lastScroll = currentScroll;
+    });
+
+    // Dark mode toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (savedTheme) {
+      html.setAttribute('data-theme', savedTheme);
+    } else if (prefersDark) {
+      html.setAttribute('data-theme', 'dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  </script>
+
+</body>
+</html>
